@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Our Moments — For Shweta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="fireflies"></canvas>
+
+  <nav class="site-nav">
+    <a href="index.html" class="nav-logo">S <span class="amp">&amp;</span> A</a>
+    <button id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div id="nav-links" class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="reasons.html">Reasons</a>
+      <a href="gallery.html" class="current">Our Moments</a>
+      <a href="modak.html">Modak Corner</a>
+      <a href="letter.html">The Letter</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="page-header">
+      <span class="eyebrow">little pieces of time</span>
+      <h2>Our Moments</h2>
+    </div>
+
+    <section id="gallery">
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- EDIT: PHOTOS — polaroids are generated from the array in the script below -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="heart">&#10084;</span>
+    <p>made with love, for Shweta</p>
+    <p class="credit">created with love by Amod</p>
+  </footer>
+
+  <div id="lightbox">
+    <button id="lightbox-close" aria-label="Close image">&times;</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+<script src="script.js"></script>
+<script>
+  /* =========================================================
+     EDIT: PHOTOS — replace 'src' with your own image paths
+     (e.g. "images/us-1.jpg") and write your own captions.
+     If an image can't be found, a placeholder will show instead
+     so the layout still looks good.
+  ========================================================= */
+  const photos = [
+    { src: "images/photo1.jpeg", caption: "that day" },
+    { src: "images/photo2.jpeg", caption: "us, laughing" },
+    { src: "images/photo3.jpeg", caption: "my favorite view" },
+    { src: "images/photo4.jpeg", caption: "quiet moments" },
+    { src: "images/photo5.jpeg", caption: "My Love" },
+    { src: "images/photo6.jpeg", caption: "just us" }
+  ];
+
+  const galleryGrid = document.getElementById('gallery-grid');
+  photos.forEach((p, i) => {
+    const rot = (i % 2 === 0 ? -1 : 1) * (2 + (i % 3));
+    const card = document.createElement('div');
+    card.className = 'polaroid';
+    card.style.setProperty('--rot', rot + 'deg');
+    card.dataset.src = p.src;
+    card.dataset.caption = p.caption || '';
+
+    const tape = document.createElement('div');
+    tape.className = 'tape';
+    card.appendChild(tape);
+
+    const frame = document.createElement('div');
+    frame.className = 'frame';
+
+    const img = document.createElement('img');
+    img.src = p.src;
+    img.alt = p.caption || 'our photo';
+    img.loading = 'lazy';
+    img.onerror = function(){
+      frame.innerHTML = '<div class="placeholder-note">📷<br>add<br>"' + p.src + '"</div>';
+    };
+    frame.appendChild(img);
+    card.appendChild(frame);
+
+    const cap = document.createElement('div');
+    cap.className = 'caption';
+    cap.textContent = p.caption || '';
+    card.appendChild(cap);
+
+    galleryGrid.appendChild(card);
+  });
+</script>
+</body>
+</html>

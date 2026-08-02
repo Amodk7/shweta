@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Reasons I Love You — For Shweta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="fireflies"></canvas>
+
+  <nav class="site-nav">
+    <a href="index.html" class="nav-logo">S <span class="amp">&amp;</span> A</a>
+    <button id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div id="nav-links" class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="reasons.html" class="current">Reasons</a>
+      <a href="gallery.html">Our Moments</a>
+      <a href="modak.html">Modak Corner</a>
+      <a href="letter.html">The Letter</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="page-header">
+      <span class="eyebrow">a few of the many</span>
+      <h2>Reasons I Love You</h2>
+    </div>
+
+    <section id="reasons">
+      <div class="reasons-grid" id="reasons-grid">
+        <!-- EDIT: REASONS — cards are generated from the array in the script below -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="heart">&#10084;</span>
+    <p>made with love, for Shweta</p>
+    <p class="credit">created with love by Amod</p>
+  </footer>
+
+<script src="script.js"></script>
+<script>
+  /* =========================================================
+     EDIT: REASONS — add, remove, or rewrite these freely
+  ========================================================= */
+  const reasons = [
+    "The way you laugh at your own jokes before you even finish them.",
+    "How you remember tiny details about my day that I forget I even told you.",
+    "Your hugs somehow fix almost anything.",
+    "The way your eyes light up when you talk about things you love.",
+    "You make me want to be a better person, without ever asking me to.",
+    "How safe and calm I feel when I'm with you.",
+    "The way you care for everyone around you, even on your hardest days.",
+    "Simply put — you. All of you."
+  ];
+
+  const grid = document.getElementById('reasons-grid');
+  reasons.forEach((text, i) => {
+    const card = document.createElement('div');
+    card.className = 'reason-card reveal';
+    const rot = (i % 2 === 0 ? -1 : 1) * (2 + (i % 3));
+    card.style.setProperty('--rot', rot + 'deg');
+    card.textContent = text;
+    grid.appendChild(card);
+  });
+</script>
+</body>
+</html>
